@@ -168,6 +168,14 @@
         }
 
         /* =====================================================
+            PIE DE PÁGINA DEL MÉDICO
+        ===================================================== */
+        .doctor-footer { width:100%; margin:38mm auto 0; text-align:center; color:#000; line-height:1.18; font-family:'Times New Roman',Times,serif; font-size:10pt; page-break-inside:avoid; }
+        .doctor-footer .doctor-name { font-size:15pt; font-style:italic; margin-bottom:2px; }
+        .doctor-footer .doctor-specialty { font-size:10pt; margin-bottom:2px; }
+        .doctor-footer .doctor-identification { font-size:10pt; }
+
+        /* =====================================================
             BOTONES
         ===================================================== */
         .action-buttons {
@@ -208,11 +216,13 @@
             .page {
                 width: 100% !important;
                 min-height: auto !important;
-                padding: 0 !important;
+                padding: 0 0 35mm 0 !important;
                 margin: 0 !important;
                 box-shadow: none !important;
                 background: #ffffff !important;
             }
+
+            .doctor-footer { position:fixed !important; left:0 !important; right:0 !important; bottom:7mm !important; width:100% !important; margin:0 !important; page-break-inside:avoid !important; }
 
             .action-buttons {
                 display: none !important;
@@ -220,7 +230,7 @@
 
             @page {
                 size: A4;
-                margin: 10mm 15mm 10mm 15mm;
+                margin: 10mm 15mm 35mm 15mm;
             }
         }
     </style>
@@ -339,6 +349,16 @@
             </div>
         </div>
 
+        <!-- PIE DE PÁGINA DINÁMICO DEL MÉDICO -->
+        <div class="doctor-footer" id="doctor-footer">
+            <div class="doctor-name" id="footer-Nombre"></div>
+            <div class="doctor-specialty" id="footer-Especialidad"></div>
+            <div class="doctor-identification">
+                <span id="footer-Cedula"></span><br>
+                <span id="footer-CM"></span><span id="footer-MSDS"></span>
+            </div>
+        </div>
+
     </div>
 
     <!-- =====================================================
@@ -393,6 +413,19 @@
             document.getElementById('field-Subtitulo').innerText = p['Subtitulo'] || '';
             document.getElementById('field-Medico-tratante').innerText = p['Medico tratante'] || '';
             document.getElementById('field-Especialidad-Medica').innerText = p['Especialidad Medica'] || '';
+
+            /* PIE DE PÁGINA: DATOS VINCULADOS A MEDICOS */
+            const pieNombre = p['PieNombre'] || '';
+            const pieEspecialidad = p['PieEspecialidad'] || '';
+            const pieCedula = p['PieCedula'] || '';
+            const pieCM = p['PieCM'] || '';
+            const pieMSDS = p['PieMSDS'] || '';
+            document.getElementById('footer-Nombre').innerText = pieNombre;
+            document.getElementById('footer-Especialidad').innerText = pieEspecialidad;
+            document.getElementById('footer-Cedula').innerText = pieCedula ? 'C.I. ' + pieCedula : '';
+            document.getElementById('footer-CM').innerText = pieCM ? 'C.M. ' + pieCM : '';
+            document.getElementById('footer-MSDS').innerText = pieMSDS ? (pieCM ? ' - ' : '') + 'MSDS: ' + pieMSDS : '';
+            document.getElementById('doctor-footer').style.display = (pieNombre || pieEspecialidad || pieCedula || pieCM || pieMSDS) ? 'block' : 'none';
 
             /* DIRECCIÓN */
             const direccion = p['Direccion'] || '';
@@ -519,6 +552,19 @@
             var redes = datos['Redes sociales'] || '';
             var correo = datos['Correo electronico'] || '';
 
+            var pieNombre = datos['PieNombre'] || '';
+            var pieEspecialidad = datos['PieEspecialidad'] || '';
+            var pieCedula = datos['PieCedula'] || '';
+            var pieCM = datos['PieCM'] || '';
+            var pieMSDS = datos['PieMSDS'] || '';
+            var footerWordHTML = (pieNombre || pieEspecialidad || pieCedula || pieCM || pieMSDS) ? `
+                <div style="text-align:center; font-family:'Times New Roman',serif; margin-top:38mm; line-height:1.18; page-break-inside:avoid;">
+                    ${pieNombre ? `<div style="font-size:15pt; font-style:italic;">${pieNombre}</div>` : ''}
+                    ${pieEspecialidad ? `<div style="font-size:10pt;">${pieEspecialidad}</div>` : ''}
+                    ${pieCedula ? `<div style="font-size:10pt;">C.I. ${pieCedula}</div>` : ''}
+                    ${(pieCM || pieMSDS) ? `<div style="font-size:10pt;">${pieCM ? 'C.M. ' + pieCM : ''}${pieMSDS ? (pieCM ? ' - ' : '') + 'MSDS: ' + pieMSDS : ''}</div>` : ''}
+                </div>` : '';
+
             var contactoLinea2 = '';
             if (telfs) contactoLinea2 += `Telfs: ${telfs}`;
             if (wa) contactoLinea2 += (contactoLinea2 ? ' | ' : '') + `WhatsApp: ${wa}`;
@@ -601,6 +647,7 @@
                         ${patientHTML}
                         <div class="doc-title" align="center"><u><b>${tipoInforme}</b></u></div>
                         <div class="report-body">${cuerpoHTML}</div>
+                        ${footerWordHTML}
                     </div>
                 </body>
                 </html>

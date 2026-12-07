@@ -171,7 +171,7 @@
             PIE DE PÁGINA DEL MÉDICO
         ===================================================== */
         .doctor-footer { width:100%; margin:38mm auto 0; text-align:center; color:#000; line-height:1.18; font-family:'Times New Roman',Times,serif; font-size:10pt; page-break-inside:avoid; }
-        .doctor-footer .doctor-name { font-size:15pt; font-style:italic; margin-bottom:2px; }
+        .doctor-footer .doctor-name { font-size:11pt; font-style:italic; margin-bottom:2px; }
         .doctor-footer .doctor-specialty { font-size:10pt; margin-bottom:2px; }
         .doctor-footer .doctor-identification { font-size:10pt; }
 
@@ -222,7 +222,7 @@
                 background: #ffffff !important;
             }
 
-            .doctor-footer { position:fixed !important; left:0 !important; right:0 !important; bottom:3mm !important; width:100% !important; margin:0 !important; page-break-inside:avoid !important; }
+            .doctor-footer { position:fixed !important; left:0 !important; right:0 !important; bottom:-3mm !important; width:100% !important; margin:0 !important; page-break-inside:avoid !important; }
 
             .action-buttons {
                 display: none !important;
@@ -565,7 +565,7 @@
             var pieMSDS = datos['PieMSDS'] || datos['MSDS:'] || datos['MSDS'] || '';
             var footerWordHTML = (pieNombre || pieEspecialidad || pieCedula || pieCM || pieMSDS) ? `
                 <div style="text-align:center; font-family:'Times New Roman',serif; margin-top:38mm; line-height:1.18; page-break-inside:avoid;">
-                    ${pieNombre ? `<div style="font-size:15pt; font-style:italic;">${pieNombre}</div>` : ''}
+                    ${pieNombre ? `<div style="font-size:11pt; font-style:italic;">${pieNombre}</div>` : ''}
                     ${pieEspecialidad ? `<div style="font-size:10pt;">${pieEspecialidad}</div>` : ''}
                     ${pieCedula ? `<div style="font-size:10pt;">C.I. ${pieCedula}</div>` : ''}
                     ${(pieCM || pieMSDS) ? `<div style="font-size:10pt;">${pieCM ? 'C.M. ' + pieCM : ''}${pieMSDS ? (pieCM ? ' - ' : '') + 'MSDS: ' + pieMSDS : ''}</div>` : ''}

@@ -414,18 +414,24 @@
             document.getElementById('field-Medico-tratante').innerText = p['Medico tratante'] || '';
             document.getElementById('field-Especialidad-Medica').innerText = p['Especialidad Medica'] || '';
 
-            /* PIE DE PÁGINA: DATOS VINCULADOS A MEDICOS */
-            const pieNombre = p['PieNombre'] || '';
-            const pieEspecialidad = p['PieEspecialidad'] || '';
-            const pieCedula = p['PieCedula'] || '';
-            const pieCM = p['PieCM'] || '';
-            const pieMSDS = p['PieMSDS'] || '';
+            /* PIE DE PÁGINA: DATOS VINCULADOS A MEDICOS
+               Primero utiliza los parámetros Pie...; si todavía no llegan,
+               aprovecha el nombre y la especialidad que ya envía el encabezado. */
+            const pieNombre = p['PieNombre'] || p['Medico tratante'] || '';
+            const pieEspecialidad = p['PieEspecialidad'] || p['Especialidad Medica'] || '';
+            const pieCedula = p['PieCedula'] || p['C.I.'] || p['CI Medico'] || '';
+            const pieCM = p['PieCM'] || p['C.M'] || p['CM'] || '';
+            const pieMSDS = p['PieMSDS'] || p['MSDS:'] || p['MSDS'] || '';
+
             document.getElementById('footer-Nombre').innerText = pieNombre;
             document.getElementById('footer-Especialidad').innerText = pieEspecialidad;
             document.getElementById('footer-Cedula').innerText = pieCedula ? 'C.I. ' + pieCedula : '';
             document.getElementById('footer-CM').innerText = pieCM ? 'C.M. ' + pieCM : '';
             document.getElementById('footer-MSDS').innerText = pieMSDS ? (pieCM ? ' - ' : '') + 'MSDS: ' + pieMSDS : '';
-            document.getElementById('doctor-footer').style.display = (pieNombre || pieEspecialidad || pieCedula || pieCM || pieMSDS) ? 'block' : 'none';
+
+            /* Mostrar el bloque siempre que exista al menos un dato del médico. */
+            const doctorFooter = document.getElementById('doctor-footer');
+            doctorFooter.style.display = (pieNombre || pieEspecialidad || pieCedula || pieCM || pieMSDS) ? 'block' : 'none';
 
             /* DIRECCIÓN */
             const direccion = p['Direccion'] || '';
@@ -552,11 +558,11 @@
             var redes = datos['Redes sociales'] || '';
             var correo = datos['Correo electronico'] || '';
 
-            var pieNombre = datos['PieNombre'] || '';
-            var pieEspecialidad = datos['PieEspecialidad'] || '';
-            var pieCedula = datos['PieCedula'] || '';
-            var pieCM = datos['PieCM'] || '';
-            var pieMSDS = datos['PieMSDS'] || '';
+            var pieNombre = datos['PieNombre'] || datos['Medico tratante'] || '';
+            var pieEspecialidad = datos['PieEspecialidad'] || datos['Especialidad Medica'] || '';
+            var pieCedula = datos['PieCedula'] || datos['C.I.'] || datos['CI Medico'] || '';
+            var pieCM = datos['PieCM'] || datos['C.M'] || datos['CM'] || '';
+            var pieMSDS = datos['PieMSDS'] || datos['MSDS:'] || datos['MSDS'] || '';
             var footerWordHTML = (pieNombre || pieEspecialidad || pieCedula || pieCM || pieMSDS) ? `
                 <div style="text-align:center; font-family:'Times New Roman',serif; margin-top:38mm; line-height:1.18; page-break-inside:avoid;">
                     ${pieNombre ? `<div style="font-size:15pt; font-style:italic;">${pieNombre}</div>` : ''}
